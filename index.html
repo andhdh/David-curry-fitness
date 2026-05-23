@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Curry Fitness</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#06131f;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:10px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#1fa2ff;
+      border-radius:20px;
+    }
+
+    .bg-glow{
+      position:fixed;
+      width:700px;
+      height:700px;
+      background:radial-gradient(circle,#1fa2ff55 0%,transparent 70%);
+      top:-200px;
+      right:-200px;
+      z-index:-1;
+      filter:blur(40px);
+    }
+
+    .bg-glow2{
+      position:fixed;
+      width:600px;
+      height:600px;
+      background:radial-gradient(circle,#0066ff33 0%,transparent 70%);
+      bottom:-200px;
+      left:-200px;
+      z-index:-1;
+      filter:blur(50px);
+    }
+
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      backdrop-filter:blur(15px);
+      background:rgba(0,0,0,0.25);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    nav h1{
+      font-size:1.5rem;
+      font-weight:700;
+      color:#61c7ff;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-size:.95rem;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:#61c7ff;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:120px 8% 60px;
+    }
+
+    .hero-content{
+      max-width:1200px;
+      width:100%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .hero-text h2{
+      font-size:4rem;
+      line-height:1.05;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .hero-text h2 span{
+      color:#61c7ff;
+    }
+
+    .hero-text p{
+      color:#c9d8e6;
+      line-height:1.8;
+      margin-bottom:30px;
+      font-size:1.05rem;
+    }
+
+    .btns{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 28px;
+      border-radius:50px;
+      border:none;
+      text-decoration:none;
+      font-weight:600;
+      transition:.3s;
+      cursor:pointer;
+    }
+
+    .primary{
+      background:linear-gradient(135deg,#1fa2ff,#0066ff);
+      color:white;
+      box-shadow:0 10px 30px rgba(0,102,255,0.35);
+    }
+
+    .primary:hover{
+      transform:translateY(-4px);
+    }
+
+    .secondary{
+      border:1px solid rgba(255,255,255,0.15);
+      color:white;
+      background:rgba(255,255,255,0.05);
+    }
+
+    .secondary:hover{
+      background:rgba(255,255,255,0.12);
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:30px;
+      padding:40px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .hero-card img{
+      width:100%;
+      border-radius:25px;
+      margin-bottom:25px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      text-align:center;
+    }
+
+    .stat h3{
+      color:#61c7ff;
+      font-size:2rem;
+    }
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#b7c7d6;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      padding:35px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:.35s;
+      backdrop-filter:blur(12px);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#61c7ff;
+    }
+
+    .card h3{
+      margin:20px 0 15px;
+      color:#61c7ff;
+    }
+
+    .card p{
+      color:#c5d4e2;
+      line-height:1.8;
+    }
+
+    .tips{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .tips img{
+      width:100%;
+      border-radius:30px;
+    }
+
+    .tips-list{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .tip{
+      background:rgba(255,255,255,0.05);
+      padding:25px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .tip h4{
+      color:#61c7ff;
+      margin-bottom:10px;
+    }
+
+    .quote{
+      text-align:center;
+      padding:100px 8%;
+    }
+
+    .quote-box{
+      max-width:900px;
+      margin:auto;
+      background:linear-gradient(135deg,#0f2235,#102b48);
+      padding:60px;
+      border-radius:35px;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .quote-box h2{
+      font-size:2.5rem;
+      line-height:1.4;
+    }
+
+    .quote-box span{
+      color:#61c7ff;
+    }
+
+    footer{
+      padding:60px 8%;
+      text-align:center;
+      color:#9db2c6;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:900px){
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h2{
+        font-size:2.8rem;
+      }
+
+      .tips{
+        grid-template-columns:1fr;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .section-title h2{
+        font-size:2.2rem;
+      }
+
+      .quote-box h2{
+        font-size:1.8rem;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<nav>
+  <h1>David Curry</h1>
+
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#fitness">Fitness</a></li>
+    <li><a href="#tips">Health Tips</a></li>
+    <li><a href="#facts">Fun Facts</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="hero-text">
+      <h2>
+        Train Your Body.<br>
+        Strengthen Your <span>Heart.</span>
+      </h2>
+
+      <p>
+        David Curry is passionate about cardiovascular fitness,
+        endurance training, and helping others become healthier,
+        stronger, and more confident every single day.
+        Through running, discipline, and smart lifestyle habits,
+        David teaches people how to improve both physical
+        and mental performance.
+      </p>
+
+      <div class="btns">
+        <a href="#fitness" class="btn primary">Explore Fitness</a>
+        <a href="#tips" class="btn secondary">Health Tips</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="Running Fitness">
+
+      <div class="stats">
+
+        <div class="stat">
+          <h3>15+</h3>
+          <p>Years Active</p>
+        </div>
+
+        <div class="stat">
+          <h3>100%</h3>
+          <p>Passion</p>
+        </div>
+
+        <div class="stat">
+          <h3>Daily</h3>
+          <p>Runner</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="about">
+
+  <div class="section-title">
+    <h2>About David</h2>
+
+    <p>
+      David Curry believes fitness is more than exercise —
+      it is a lifestyle built around consistency, movement,
+      positive habits, and heart health.
+      He combines motivation, endurance training,
+      and practical wellness advice to inspire others.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Cardiovascular Focus</h3>
+      <p>
+        David specializes in improving cardiovascular endurance
+        through running, interval training, and sustainable
+        daily movement routines that help strengthen the heart.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Teacher Mindset</h3>
+      <p>
+        He enjoys teaching others about fitness,
+        helping beginners understand healthy habits,
+        and showing that progress comes from consistency,
+        not perfection.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Healthy Lifestyle</h3>
+      <p>
+        David promotes balanced nutrition, hydration,
+        recovery, sleep, and mental wellness as essential
+        parts of long-term fitness success.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="fitness">
+
+  <div class="section-title">
+    <h2>Fitness Philosophy</h2>
+
+    <p>
+      Real fitness is not about shortcuts.
+      It is about building habits that improve your body,
+      increase energy, and help you stay healthy for life.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>🏃 Running</h3>
+      <p>
+        Running improves endurance, burns calories,
+        boosts mood, and strengthens the cardiovascular system.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>💧 Hydration</h3>
+      <p>
+        Drinking enough water improves focus,
+        recovery, energy levels, and athletic performance.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>😴 Recovery</h3>
+      <p>
+        Recovery and quality sleep are critical for muscle repair,
+        performance, and maintaining long-term health.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="tips">
+
+  <div class="tips">
+
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop" alt="Fitness">
+
+    <div class="tips-list">
+
+      <div class="tip">
+        <h4>Start Small</h4>
+        <p>
+          Even 15–20 minutes of walking or jogging daily
+          can improve heart health and energy levels.
+        </p>
+      </div>
+
+      <div class="tip">
+        <h4>Consistency Wins</h4>
+        <p>
+          Small healthy habits repeated every day create
+          bigger long-term results than occasional intense workouts.
+        </p>
+      </div>
+
+      <div class="tip">
+        <h4>Train Your Mind</h4>
+        <p>
+          Fitness is mental too. Discipline, confidence,
+          and positive thinking all contribute to success.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="facts">
+
+  <div class="section-title">
+    <h2>Fun Fitness Facts</h2>
+
+    <p>
+      Health and cardiovascular exercise can positively impact
+      nearly every part of your body and mind.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>❤️ Heart Health</h3>
+      <p>
+        Regular cardio exercise helps strengthen the heart
+        and improve blood circulation throughout the body.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Brain Boost</h3>
+      <p>
+        Running and exercise can help improve focus,
+        memory, and overall mental clarity.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>⚡ More Energy</h3>
+      <p>
+        Staying active consistently can actually increase
+        energy levels and reduce fatigue over time.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="quote">
+
+  <div class="quote-box">
+    <h2>
+      “Your body achieves what your <span>mind believes.</span>”
+    </h2>
+  </div>
+
+</section>
+
+<footer>
+  <h3>David Curry Fitness & Wellness</h3>
+  <br>
+  <p>
+    Built with passion for cardiovascular fitness,
+    healthy living, and motivating others to become
+    stronger every day.
+  </p>
+</footer>
+
+</body>
+</html>
